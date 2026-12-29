@@ -51,6 +51,10 @@ CREATE TABLE IF NOT EXISTS audit_logs (
     outcome TEXT NOT NULL CHECK(outcome IN ('SUCCESS', 'DENIED', 'ERROR')),
     details TEXT NOT NULL DEFAULT ''
 );
+
+CREATE INDEX IF NOT EXISTS idx_tickets_reporter ON tickets(reporter_id);
+CREATE INDEX IF NOT EXISTS idx_tickets_assignee ON tickets(assignee_id);
+CREATE INDEX IF NOT EXISTS idx_comments_ticket ON ticket_comments(ticket_id);
 """
 
 
